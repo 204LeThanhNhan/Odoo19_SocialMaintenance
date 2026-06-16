@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Maintenance Settings List View -->
+    <record id="view_maintenance_config_list" model="ir.ui.view">
+        <field name="name">sgt.maintenance.config.list</field>
+        <field name="model">sgt.maintenance.config</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Settings" editable="bottom" create="0" delete="0">
+                <field name="sequence" widget="handle" optional="show"/>
+                <field name="entity_type" optional="show"/>
+                <field name="maintenance_enabled" widget="boolean_toggle" optional="show"/>
+                <field name="interval_years" optional="show"/>
+                <field name="interval_months" optional="show"/>
+                <field name="interval_weeks" optional="show"/>
+                <field name="interval_days" string="Days" optional="show"/>
+                <field name="maintenance_interval_days" string="= Total Days" readonly="1" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Maintenance Settings Form View -->
+    <record id="view_maintenance_config_form" model="ir.ui.view">
+        <field name="name">sgt.maintenance.config.form</field>
+        <field name="model">sgt.maintenance.config</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Settings">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="entity_type" readonly="1"/>
+                            <field name="maintenance_enabled"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group string="Maintenance Interval">
+                            <field name="interval_years"/>
+                            <field name="interval_months"/>
+                            <field name="interval_weeks"/>
+                            <field name="interval_days"/>
+                            <field name="maintenance_interval_days" readonly="1" string="Total Days"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Maintenance Settings Action -->
+    <record id="action_maintenance_settings" model="ir.actions.act_window">
+        <field name="name">Maintenance Settings</field>
+        <field name="res_model">sgt.maintenance.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure maintenance settings for each entity type
+            </p>
+            <p>
+                Enable/disable maintenance and set the maintenance interval for each entity type.
+            </p>
+        </field>
+    </record>
+
+</odoo>

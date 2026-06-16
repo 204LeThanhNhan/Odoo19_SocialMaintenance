@@ -1,0 +1,403 @@
+<odoo>
+  <data>
+
+    <!-- Instagram -->
+    <record id="view_instagram_list" model="ir.ui.view">
+      <field name="name">sgt.instagram.list</field>
+      <field name="model">sgt.instagram</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="ig_username" optional="show"/>
+          <field name="ig_name" optional="show"/>
+          <field name="ig_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_instagram_form" model="ir.ui.view">
+      <field name="name">sgt.instagram.form</field>
+      <field name="model">sgt.instagram</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <field name="used_gmail_ids" invisible="1"/>
+            <group>
+              <group>
+                <field name="ig_username"/>
+                <field name="ig_name"/>
+                <field name="ig_title" readonly="1"/>
+                <field name="ig_pass"/>
+                <field name="status"/>
+                <field name="two_fa"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Notes">
+                <field name="notes" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_instagram" model="ir.actions.act_window">
+      <field name="name">Instagram</field>
+      <field name="res_model">sgt.instagram</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_instagram"
+              name="Instagram"
+              parent="menu_social_media"
+              action="action_instagram"
+              sequence="20"/>
+
+    <!-- Thread -->
+    <record id="view_thread_list" model="ir.ui.view">
+      <field name="name">sgt.thread.list.v2</field>
+      <field name="model">sgt.thread</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="thread_username" optional="show"/>
+          <field name="thread_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_instagram_id" optional="show"/>
+          <field name="link_email" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_thread_form" model="ir.ui.view">
+      <field name="name">sgt.thread.form.v2</field>
+      <field name="model">sgt.thread</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <field name="used_instagram_ids" invisible="1"/>
+            <group>
+              <group>
+                <field name="thread_username"/>
+                <field name="thread_title" readonly="1"/>
+                <field name="thread_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_instagram_id"/>
+                <field name="link_email"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Notes">
+                <field name="notes" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_thread" model="ir.actions.act_window">
+      <field name="name">Threads</field>
+      <field name="res_model">sgt.thread</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_thread"
+              name="Threads"
+              parent="menu_social_media"
+              action="action_thread"
+              sequence="30"/>
+
+    <!-- LinkedIn -->
+    <record id="view_linkedin_list" model="ir.ui.view">
+      <field name="name">sgt.linkedin.list.v2</field>
+      <field name="model">sgt.linkedin</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="linkedin_username" optional="show"/>
+          <field name="linkedin_name" optional="show"/>
+          <field name="linkedin_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_linkedin_form" model="ir.ui.view">
+      <field name="name">sgt.linkedin.form.v2</field>
+      <field name="model">sgt.linkedin</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="linkedin_username"/>
+                <field name="linkedin_name"/>
+                <field name="linkedin_title" readonly="1"/>
+                <field name="linkedin_pass"/>
+                <field name="status"/>
+                <field name="two_fa"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_linkedin" model="ir.actions.act_window">
+      <field name="name">LinkedIn</field>
+      <field name="res_model">sgt.linkedin</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_linkedin"
+              name="LinkedIn"
+              parent="menu_social_media"
+              action="action_linkedin"
+              sequence="40"/>
+
+    <!-- Fanpage -->
+    <record id="view_fanpage_list" model="ir.ui.view">
+      <field name="name">sgt.fanpage.list.v2</field>
+      <field name="model">sgt.fanpage</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="image" widget="image" width="50px" optional="show"/>
+          <field name="fanpage_name" optional="show"/>
+          <field name="fanpage_title" optional="show"/>
+          <field name="fanpage_id" optional="show"/>
+          <field name="follower_count" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_fanpage_form" model="ir.ui.view">
+      <field name="name">sgt.fanpage.form.v2</field>
+      <field name="model">sgt.fanpage</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <div class="oe_title">
+              <h1><field name="fanpage_title" readonly="1"/></h1>
+            </div>
+            <div class="o_row">
+              <field name="image" widget="image" class="oe_image_large"/>
+              <div class="oe_title">
+                <group>
+                  <group>
+                    <field name="fanpage_name"/>
+                    <field name="fanpage_id"/>
+                    <field name="follower_count"/>
+                  </group>
+                  <group>
+                    <field name="page_link" widget="url"/>
+                    <field name="owner_info"/>
+                  </group>
+                </group>
+              </div>
+            </div>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_fanpage" model="ir.actions.act_window">
+      <field name="name">Fanpage</field>
+      <field name="res_model">sgt.fanpage</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_fanpage"
+              name="Fanpage"
+              parent="menu_social_media"
+              action="action_fanpage"
+              sequence="50"/>
+
+    <!-- Group FB -->
+    <record id="view_group_fb_list" model="ir.ui.view">
+      <field name="name">sgt.group.fb.list.v2</field>
+      <field name="model">sgt.group.fb</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="image_group" widget="image" width="50px" optional="show"/>
+          <field name="group_name" optional="show"/>
+          <field name="group_title" optional="show"/>
+          <field name="group_id" optional="show"/>
+          <field name="member_count" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="group_category" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_group_fb_form" model="ir.ui.view">
+      <field name="name">sgt.group.fb.form.v2</field>
+      <field name="model">sgt.group.fb</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <div class="oe_title">
+              <h1><field name="group_title" readonly="1"/></h1>
+            </div>
+            <div class="o_row">
+              <field name="image_group" widget="image" class="oe_image_large"/>
+              <div class="oe_title">
+                <group>
+                  <group>
+                    <field name="group_name"/>
+                    <field name="group_id"/>
+                    <field name="link_group"/>
+                    <field name="member_count"/>
+                    <field name="status"/>
+                  </group>
+                  <group>
+                    <field name="day"/>
+                    <field name="group_category"/>
+                    <field name="owner_info"/>
+                    <field name="link_fanpage_id"/>
+                  </group>
+                </group>
+              </div>
+            </div>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_group_fb" model="ir.actions.act_window">
+      <field name="name">Group FB</field>
+      <field name="res_model">sgt.group.fb</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_group_fb"
+              name="Group FB"
+              parent="menu_social_media"
+              action="action_group_fb"
+              sequence="60"/>
+
+  </data>
+</odoo>

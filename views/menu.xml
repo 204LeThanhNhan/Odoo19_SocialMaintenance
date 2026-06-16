@@ -1,0 +1,42 @@
+<odoo>
+  <data>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_sgt_social_root"
+              name="Social Assets"
+              web_icon="sgt_social_maintenance,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Infrastructure Menu -->
+    <menuitem id="menu_infrastructure"
+              name="Infrastructure"
+              parent="menu_sgt_social_root"
+              sequence="10"/>
+
+    <!-- Communication Menu -->
+    <menuitem id="menu_communication"
+              name="Communication"
+              parent="menu_sgt_social_root"
+              sequence="20"/>
+
+    <!-- Browser Menu -->
+    <menuitem id="menu_browser"
+              name="Browser"
+              parent="menu_sgt_social_root"
+              sequence="30"/>
+
+    <!-- Social Media Menu -->
+    <menuitem id="menu_social_media"
+              name="Social Media"
+              parent="menu_sgt_social_root"
+              sequence="40"/>
+
+    <!-- Logs Menu - Direct access to Activity Logs -->
+    <menuitem id="menu_logs"
+              name="Logs"
+              parent="menu_sgt_social_root"
+              action="action_activity_log"
+              sequence="50"/>
+
+  </data>
+</odoo>

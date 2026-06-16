@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_transfer_profile_wizard_form" model="ir.ui.view">
+        <field name="name">transfer.profile.wizard.form</field>
+        <field name="model">transfer.profile.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Transfer LibreWolf Profile">
+                <group>
+                    <field name="profile_id" readonly="1"/>
+                    <field name="current_server_pc_id" readonly="1" invisible="not current_server_pc_id"/>
+                    <field name="current_hub_vm_id" readonly="1" invisible="not current_hub_vm_id"/>
+                    <field name="transfer_type" widget="radio"/>
+                </group>
+                
+                <group invisible="transfer_type != 'server'">
+                    <label for="target_server_pc_id" string="Target Server PC"/>
+                    <field name="target_server_pc_id" nolabel="1" required="transfer_type == 'server'"/>
+                </group>
+                
+                <group invisible="transfer_type != 'hub'">
+                    <label for="target_hub_vm_id" string="Target HUB VM"/>
+                    <field name="target_hub_vm_id" nolabel="1" required="transfer_type == 'hub'"/>
+                </group>
+                
+                <div class="alert alert-info" role="alert">
+                    <strong>Note:</strong> All social accounts linked to this profile will be transferred to the target machine.
+                </div>
+                
+                <footer>
+                    <button name="action_transfer_profile" string="Transfer Profile" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_transfer_profile_wizard" model="ir.actions.act_window">
+        <field name="name">Transfer LibreWolf Profile</field>
+        <field name="res_model">transfer.profile.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

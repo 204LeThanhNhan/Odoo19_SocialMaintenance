@@ -1,0 +1,87 @@
+<odoo>
+  <data>
+
+    <record id="view_laptop_pc_list" model="ir.ui.view">
+      <field name="name">sgt.laptop.pc.list</field>
+      <field name="model">sgt.laptop.pc</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="laptop_pc_id" optional="show"/>
+          <field name="name" optional="show"/>
+          <field name="type_pc" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_hr" optional="show"/>
+          <field name="on_part" optional="show"/>
+          <field name="on_department" optional="show"/>
+          <field name="price" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_laptop_pc_form" model="ir.ui.view">
+      <field name="name">sgt.laptop.pc.form</field>
+      <field name="model">sgt.laptop.pc</field>
+      <field name="arch" type="xml">
+        <form string="Laptop PC" class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="laptop_pc_id"/>
+                <field name="name"/>
+                <field name="type_pc"/>
+                <field name="status"/>
+                <field name="brand_id" options="{'no_create_edit': False, 'no_open': False}"/>
+                <field name="serial"/>
+              </group>
+              <group>
+                <field name="password"/>
+                <field name="link_hr"/>
+                <field name="on_part"/>
+                <field name="on_department"/>
+                <field name="supplier_warranty"/>
+                <field name="price"/>
+              </group>
+            </group>
+            <notebook>
+              <!-- Activity Logs Tab - First position for easy access -->
+              <page string="📋 Activity Logs" name="activity_logs">
+                <field name="activity_log_ids" nolabel="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}"/>
+              </page>
+              <page string="Project">
+                <field name="project" nolabel="1" placeholder="Enter project information..."/>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_laptop_pc_search" model="ir.ui.view">
+      <field name="name">sgt.laptop.pc.search</field>
+      <field name="model">sgt.laptop.pc</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="laptop_pc_id"/>
+          <field name="link_hr"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_laptop_pc" model="ir.actions.act_window">
+      <field name="name">Laptop PC</field>
+      <field name="res_model">sgt.laptop.pc</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_laptop_pc"
+              name="Laptop PC"
+              parent="menu_infrastructure"
+              action="action_laptop_pc"
+              sequence="50"/>
+
+  </data>
+</odoo>

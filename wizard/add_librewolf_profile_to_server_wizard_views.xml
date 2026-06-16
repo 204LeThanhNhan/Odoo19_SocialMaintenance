@@ -1,0 +1,29 @@
+<odoo>
+  <data>
+
+    <record id="view_add_librewolf_profile_to_server_wizard_form" model="ir.ui.view">
+      <field name="name">add.librewolf.profile.to.server.wizard.form</field>
+      <field name="model">add.librewolf.profile.to.server.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="server_pc_id"/>
+            <field name="create_new"/>
+          </group>
+          <group invisible="not create_new">
+            <field name="name" required="create_new"/>
+            <field name="note"/>
+          </group>
+          <group invisible="create_new">
+            <field name="existing_profile_id" required="not create_new"/>
+          </group>
+          <footer>
+            <button string="Add Profile" name="action_add_profile" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

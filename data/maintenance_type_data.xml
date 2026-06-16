@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Default Maintenance Type -->
+        <record id="maintenance_type_routine" model="sgt.maintenance.type">
+            <field name="name">Routine Maintenance</field>
+            <field name="description">Regular scheduled maintenance</field>
+            <field name="color">3</field>
+        </record>
+    </data>
+</odoo>

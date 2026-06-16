@@ -1,0 +1,128 @@
+<odoo>
+  <data>
+
+    <record id="view_facebook_list" model="ir.ui.view">
+      <field name="name">sgt.facebook.list</field>
+      <field name="model">sgt.facebook</field>
+      <field name="arch" type="xml">
+        <list>
+          <!-- Always visible columns -->
+          <field name="fb_uid"/>
+          <field name="fb_name"/>
+          <field name="fb_title"/>
+          <field name="status"/>
+          
+          <!-- Optional columns - shown by default -->
+          <field name="fb_email_id" optional="show"/>
+          <field name="link_chrome_gmail_id" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="friend_count" optional="show"/>
+          
+          <!-- Optional columns - hidden by default -->
+          <field name="fb_pass" optional="hide" password="True"/>
+          <field name="birth_date" optional="hide"/>
+          <field name="fb_2fa" optional="hide"/>
+          <field name="messenger_pin" optional="hide"/>
+          <field name="group_count" optional="hide"/>
+          <field name="stt_facebook" optional="hide"/>
+          <field name="link_profile_ids" widget="many2many_tags" optional="hide"/>
+          <field name="link_server_pc_ids" widget="many2many_tags" optional="hide"/>
+          <field name="updated_date" optional="hide"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_facebook_form" model="ir.ui.view">
+      <field name="name">sgt.facebook.form</field>
+      <field name="model">sgt.facebook</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <field name="used_gmail_ids" invisible="1"/>
+            <group>
+              <group>
+                <field name="fb_uid"/>
+                <field name="fb_name"/>
+                <field name="fb_title" readonly="1"/>
+                <field name="fb_email_id"/>
+                <field name="fb_pass"/>
+                <field name="birth_date"/>
+                <field name="fb_2fa"/>
+              </group>
+              <group>
+                <field name="status"/>
+                <field name="messenger_pin"/>
+                <field name="friend_count"/>
+                <field name="group_count"/>
+                <field name="stt_facebook"/>
+                <field name="updated_date"/>
+              </group>
+            </group>
+            <group>
+              <field name="link_chrome_gmail_id"/>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_facebook_search" model="ir.ui.view">
+      <field name="name">sgt.facebook.search</field>
+      <field name="model">sgt.facebook</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="fb_name"/>
+          <field name="fb_uid"/>
+          <field name="fb_email_id"/>
+          <filter string="Active" name="active" domain="[('status', '=', 'active')]"/>
+          <filter string="Die" name="die" domain="[('status', '=', 'die')]"/>
+          <filter string="CP" name="cp" domain="[('status', '=', 'cp')]"/>
+          <searchpanel>
+            <field name="status" string="Status" icon="fa-info-circle" select="multi" enable_counters="1"/>
+            <field name="fb_email_id" string="Gmail Account" icon="fa-envelope" select="multi" enable_counters="1"/>
+          </searchpanel>
+          <separator/>
+          <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+          <filter string="Gmail" name="group_by_gmail" context="{'group_by': 'fb_email_id'}"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_facebook" model="ir.actions.act_window">
+      <field name="name">Facebook</field>
+      <field name="res_model">sgt.facebook</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_facebook"
+              name="Facebook"
+              parent="menu_social_media"
+              action="action_facebook"
+              sequence="10"/>
+
+  </data>
+</odoo>

@@ -1,0 +1,28 @@
+<odoo>
+  <data>
+
+    <record id="view_add_sdt_wizard_form" model="ir.ui.view">
+      <field name="name">add.sdt.wizard.form</field>
+      <field name="model">add.sdt.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="phone_id" invisible="1"/>
+            <field name="sdt_ids" widget="many2many_tags">
+              <list delete="0">
+                <field name="phone_number"/>
+                <field name="name"/>
+                <field name="status"/>
+              </list>
+            </field>
+          </group>
+          <footer>
+            <button string="Add Phone Numbers" type="object" name="action_add_sdts" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

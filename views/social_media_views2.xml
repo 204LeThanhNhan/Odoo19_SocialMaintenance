@@ -1,0 +1,540 @@
+<odoo>
+  <data>
+
+    <!-- Shopee -->
+    <record id="view_shopee_list" model="ir.ui.view">
+      <field name="name">sgt.shopee.list.v2</field>
+      <field name="model">sgt.shopee</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="shopee_id" optional="show"/>
+          <field name="shopee_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_fb_id" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_sdt_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_shopee_form" model="ir.ui.view">
+      <field name="name">sgt.shopee.form.v2</field>
+      <field name="model">sgt.shopee</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="shopee_id"/>
+                <field name="shopee_title" readonly="1"/>
+                <field name="shopee_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_fb_id"/>
+                <field name="link_gmail_id"/>
+                <field name="link_sdt_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_shopee" model="ir.actions.act_window">
+      <field name="name">Shopee</field>
+      <field name="res_model">sgt.shopee</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_shopee"
+              name="Shopee"
+              parent="menu_social_media"
+              action="action_shopee"
+              sequence="70"/>
+
+    <!-- TikTok -->
+    <record id="view_tiktok_list" model="ir.ui.view">
+      <field name="name">sgt.tiktok.list</field>
+      <field name="model">sgt.tiktok</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="tiktok_id" optional="show"/>
+          <field name="tiktok_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_tiktok_form" model="ir.ui.view">
+      <field name="name">sgt.tiktok.form</field>
+      <field name="model">sgt.tiktok</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="tiktok_id"/>
+                <field name="tiktok_title" readonly="1"/>
+                <field name="tiktok_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+                <field name="link_sdt_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_tiktok" model="ir.actions.act_window">
+      <field name="name">TikTok</field>
+      <field name="res_model">sgt.tiktok</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_tiktok"
+              name="TikTok"
+              parent="menu_social_media"
+              action="action_tiktok"
+              sequence="80"/>
+
+    <!-- Twitter (X) -->
+    <record id="view_twitter_list" model="ir.ui.view">
+      <field name="name">sgt.twitter.list</field>
+      <field name="model">sgt.twitter</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="twitter_id" optional="show"/>
+          <field name="twitter_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_twitter_form" model="ir.ui.view">
+      <field name="name">sgt.twitter.form</field>
+      <field name="model">sgt.twitter</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="twitter_id"/>
+                <field name="twitter_title" readonly="1"/>
+                <field name="twitter_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+                <field name="link_sdt_id"/>
+                <field name="on_project"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_twitter" model="ir.actions.act_window">
+      <field name="name">Twitter (X)</field>
+      <field name="res_model">sgt.twitter</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_twitter"
+              name="Twitter (X)"
+              parent="menu_social_media"
+              action="action_twitter"
+              sequence="90"/>
+
+    <!-- Viber -->
+    <record id="view_viber_list" model="ir.ui.view">
+      <field name="name">sgt.viber.list</field>
+      <field name="model">sgt.viber</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="viber_id" optional="show"/>
+          <field name="viber_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_viber_form" model="ir.ui.view">
+      <field name="name">sgt.viber.form</field>
+      <field name="model">sgt.viber</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="viber_id"/>
+                <field name="viber_title" readonly="1"/>
+                <field name="viber_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+                <field name="link_sdt_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_viber" model="ir.actions.act_window">
+      <field name="name">Viber</field>
+      <field name="res_model">sgt.viber</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_viber"
+              name="Viber"
+              parent="menu_social_media"
+              action="action_viber"
+              sequence="100"/>
+
+    <!-- WhatsApp -->
+    <record id="view_whatsapp_list" model="ir.ui.view">
+      <field name="name">sgt.whatsapp.list</field>
+      <field name="model">sgt.whatsapp</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="whatsapp_id" optional="show"/>
+          <field name="whatsapp_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_whatsapp_form" model="ir.ui.view">
+      <field name="name">sgt.whatsapp.form</field>
+      <field name="model">sgt.whatsapp</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="whatsapp_id"/>
+                <field name="whatsapp_title" readonly="1"/>
+                <field name="whatsapp_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+                <field name="link_sdt_id"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_whatsapp" model="ir.actions.act_window">
+      <field name="name">WhatsApp</field>
+      <field name="res_model">sgt.whatsapp</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_whatsapp"
+              name="WhatsApp"
+              parent="menu_social_media"
+              action="action_whatsapp"
+              sequence="110"/>
+
+    <!-- Youtube -->
+    <record id="view_youtube_list" model="ir.ui.view">
+      <field name="name">sgt.youtube.list</field>
+      <field name="model">sgt.youtube</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="youtube_id" optional="show"/>
+          <field name="youtube_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_gmail_id" optional="show"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_youtube_form" model="ir.ui.view">
+      <field name="name">sgt.youtube.form</field>
+      <field name="model">sgt.youtube</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="youtube_id"/>
+                <field name="youtube_title" readonly="1"/>
+                <field name="youtube_pass"/>
+                <field name="status"/>
+                <field name="day"/>
+              </group>
+              <group>
+                <field name="link_gmail_id"/>
+                <field name="on_project" placeholder="Project information..."/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_youtube" model="ir.actions.act_window">
+      <field name="name">Youtube</field>
+      <field name="res_model">sgt.youtube</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_youtube"
+              name="Youtube"
+              parent="menu_social_media"
+              action="action_youtube"
+              sequence="120"/>
+
+    <!-- Zalo -->
+    <record id="view_zalo_list" model="ir.ui.view">
+      <field name="name">sgt.zalo.list</field>
+      <field name="model">sgt.zalo</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="sdt_id" optional="show"/>
+          <field name="zalo_name" optional="show"/>
+          <field name="zalo_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="location" optional="show"/>
+          <field name="link_phone_id" optional="show"/>
+          <field name="link_hr" optional="show"/>
+          <field name="on_department" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_zalo_form" model="ir.ui.view">
+      <field name="name">sgt.zalo.form</field>
+      <field name="model">sgt.zalo</field>
+      <field name="arch" type="xml">
+        <form class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="sdt_id"/>
+                <field name="zalo_name"/>
+                <field name="zalo_title" readonly="1"/>
+                <field name="zalo_pass"/>
+                <field name="pass_backup"/>
+                <field name="status"/>
+              </group>
+              <group>
+                <field name="link_hr"/>
+                <field name="on_project"/>
+                <field name="on_part"/>
+                <field name="on_department"/>
+                <field name="contact"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_id" string="On Phone"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1" placeholder="Add notes here..."/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_zalo" model="ir.actions.act_window">
+      <field name="name">Zalo</field>
+      <field name="res_model">sgt.zalo</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_zalo"
+              name="Zalo"
+              parent="menu_social_media"
+              action="action_zalo"
+              sequence="130"/>
+
+  </data>
+</odoo>

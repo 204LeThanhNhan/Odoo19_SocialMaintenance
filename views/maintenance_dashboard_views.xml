@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View for Count and Cost Analysis with Time Period Filters -->
+    <record id="view_maintenance_request_search_time_periods" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.search.time.periods</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="scheduled_date" string="Scheduled Date" filter_domain="[('scheduled_date', '&gt;=', self), ('scheduled_date', '&lt;=', self)]"/>
+                <filter string="Scheduled Date" name="filter_scheduled_date" date="scheduled_date"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Simple Search View for Statistics with Date Filter -->
+    <record id="view_maintenance_request_search_simple" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.search.simple</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="scheduled_date" string="Scheduled Date" filter_domain="[('scheduled_date', '&gt;=', self), ('scheduled_date', '&lt;=', self)]"/>
+                <filter string="Scheduled Date" name="filter_scheduled_date" date="scheduled_date"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Graph View: Count Analysis (Total count per Month) -->
+    <record id="view_maintenance_request_graph_count" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.count</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="Count Analysis" type="bar" sample="1">
+                <field name="scheduled_date" interval="month"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: Cost Analysis (Total per Month) -->
+    <record id="view_maintenance_request_graph_cost" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.cost</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="Cost Analysis" type="bar" sample="1">
+                <field name="scheduled_date" interval="month"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: By Entity Type -->
+    <record id="view_maintenance_request_graph_entity_type" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.entity.type</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="By Entity Type" type="bar" sample="1">
+                <field name="entity_model"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: By State -->
+    <record id="view_maintenance_request_graph_state" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.state</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="By State" type="pie" sample="1">
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: By Assigned To -->
+    <record id="view_maintenance_request_graph_assigned_to" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.assigned.to</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="By Assigned To" type="bar" sample="1">
+                <field name="assigned_to"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View: By Created By -->
+    <record id="view_maintenance_request_graph_created_by" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.graph.created.by</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="By Created By" type="bar" sample="1">
+                <field name="create_uid"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Unified Pivot View for Statistics -->
+    <record id="view_maintenance_request_pivot_statistics" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.pivot.statistics</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Maintenance Statistics" sample="1" display_quantity="1">
+                <field name="scheduled_date" interval="month" type="row"/>
+                <field name="cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Simple List View for Statistics -->
+    <record id="view_maintenance_request_list_statistics" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.list.statistics</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Requests" decoration-info="state=='draft'" decoration-primary="state=='scheduled'" decoration-warning="state=='in_progress'" decoration-success="state=='done'" decoration-muted="state=='cancelled'">
+                <field name="scheduled_date"/>
+                <field name="entity_model"/>
+                <field name="entity_names"/>
+                <field name="maintenance_type_id"/>
+                <field name="state" widget="badge" decoration-info="state=='draft'" decoration-primary="state=='scheduled'" decoration-warning="state=='in_progress'" decoration-success="state=='done'" decoration-muted="state=='cancelled'"/>
+                <field name="assigned_to"/>
+                <field name="cost"/>
+                <field name="actual_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action: Count Analysis -->
+    <record id="action_maintenance_statistics_count" model="ir.actions.act_window">
+        <field name="name">Count Analysis</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_count"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_time_periods"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data available
+            </p>
+            <p>
+                Click the date filter (📅) to select time period:<br/>
+                - This Year / Last Year<br/>
+                - This Quarter / Last Quarter<br/>
+                - This Month / Last Month<br/>
+                - Custom Period
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: Cost Analysis -->
+    <record id="action_maintenance_statistics_cost" model="ir.actions.act_window">
+        <field name="name">Cost Analysis</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_cost"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_time_periods"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cost data available
+            </p>
+            <p>
+                Click the date filter (📅) to select time period:<br/>
+                - This Year / Last Year<br/>
+                - This Quarter / Last Quarter<br/>
+                - This Month / Last Month<br/>
+                - Custom Period
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: By Entity Type -->
+    <record id="action_maintenance_statistics_entity_type" model="ir.actions.act_window">
+        <field name="name">By Entity Type</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_entity_type"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_simple"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data available
+            </p>
+            <p>
+                Use the date filter (calendar icon) to select month/year.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: By State -->
+    <record id="action_maintenance_statistics_state" model="ir.actions.act_window">
+        <field name="name">By State</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_state"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_simple"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data available
+            </p>
+            <p>
+                Use the date filter (calendar icon) to select month/year.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: By Assigned To -->
+    <record id="action_maintenance_statistics_assigned_to" model="ir.actions.act_window">
+        <field name="name">By Assigned To</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_assigned_to"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_simple"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data available
+            </p>
+            <p>
+                Use the date filter (calendar icon) to select month/year.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: By Created By -->
+    <record id="action_maintenance_statistics_created_by" model="ir.actions.act_window">
+        <field name="name">By Created By</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_id" ref="view_maintenance_request_graph_created_by"/>
+        <field name="search_view_id" ref="view_maintenance_request_search_simple"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data available
+            </p>
+            <p>
+                Use the date filter (calendar icon) to select month/year.
+            </p>
+        </field>
+    </record>
+
+</odoo>

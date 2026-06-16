@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Activity Log List View -->
+    <record id="view_activity_log_list" model="ir.ui.view">
+        <field name="name">sgt.activity.log.list</field>
+        <field name="model">sgt.activity.log</field>
+        <field name="arch" type="xml">
+            <list string="Activity Logs" default_order="action_date desc" create="0">
+                <field name="action_date" width="150px" optional="show"/>
+                <field name="action_type" width="100px" optional="show"/>
+                <field name="model_display_name" width="120px" optional="show"/>
+                <field name="record_name" width="150px" optional="show"/>
+                <field name="user_id" width="120px" optional="show"/>
+                <field name="description" width="400px" optional="show"/>
+                <field name="source_location" optional="hide"/>
+                <field name="target_location" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Activity Log Tree View for Embedded Use (in other entities) -->
+    <record id="view_activity_log_tree_embedded" model="ir.ui.view">
+        <field name="name">sgt.activity.log.tree.embedded</field>
+        <field name="model">sgt.activity.log</field>
+        <field name="arch" type="xml">
+            <list string="Activity Logs" default_order="action_date desc" create="0" edit="0" delete="0" 
+                  decoration-info="action_type == 'create'" 
+                  decoration-success="action_type == 'link'" 
+                  decoration-warning="action_type == 'write'" 
+                  decoration-danger="action_type == 'unlink'">
+                <field name="action_date" string="Date"/>
+                <field name="action_type" string="Action"/>
+                <field name="user_id" string="User"/>
+                <field name="description" string="Description"/>
+                <field name="relation_record_name" string="Related To" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Activity Log Form View -->
+    <record id="view_activity_log_form" model="ir.ui.view">
+        <field name="name">sgt.activity.log.form</field>
+        <field name="model">sgt.activity.log</field>
+        <field name="arch" type="xml">
+            <form string="Activity Log" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="action_type"/>
+                            <field name="model_display_name"/>
+                            <field name="record_name"/>
+                            <field name="user_id"/>
+                            <field name="action_date"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="record_id"/>
+                            <field name="ip_address"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Changes" invisible="action_type not in ['write', 'status_change']">
+                            <group string="Old Values">
+                                <field name="old_values" nolabel="1" widget="text" colspan="2"/>
+                            </group>
+                            <group string="New Values">
+                                <field name="new_values" nolabel="1" widget="text" colspan="2"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Relationship" invisible="action_type not in ['link', 'unlink_relation']">
+                            <group>
+                                <field name="relation_model"/>
+                                <field name="relation_record_id"/>
+                                <field name="relation_record_name"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Transfer" invisible="action_type != 'transfer'">
+                            <group>
+                                <field name="source_location"/>
+                                <field name="target_location"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Additional Info">
+                            <field name="context_info" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Activity Log Search View - Temporarily disabled -->
+    <!--
+    <record id="view_activity_log_search" model="ir.ui.view">
+        <field name="name">sgt.activity.log.search</field>
+        <field name="model">sgt.activity.log</field>
+        <field name="arch" type="xml">
+            <search string="Activity Logs">
+                <field name="action_type"/>
+                <field name="user_id"/>
+                
+                <filter string="Created" name="created" domain="[('action_type', '=', 'create')]"/>
+                <filter string="Updated" name="updated" domain="[('action_type', '=', 'write')]"/>
+                <filter string="Deleted" name="deleted" domain="[('action_type', '=', 'unlink')]"/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="Action Type" name="group_action_type" context="{'group_by': 'action_type'}"/>
+                    <filter string="User" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    -->
+
+    <!-- Activity Log Action -->
+    <record id="action_activity_log" model="ir.actions.act_window">
+        <field name="name">Activity Logs</field>
+        <field name="res_model">sgt.activity.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No activity logs found!
+            </p>
+            <p>
+                Activity logs are automatically created when users perform actions on entities.
+                They track creation, updates, deletions, relationships, and transfers.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+  <data>
+    <record id="view_add_twitter_to_phone_wizard_form" model="ir.ui.view">
+      <field name="name">add.twitter.to.phone.wizard.form</field>
+      <field name="model">add.twitter.to.phone.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="phone_id" readonly="1"/>
+              <field name="action_type" widget="radio"/>
+            </group>
+            <group invisible="action_type != 'select'">
+              <field name="twitter_ids" string="Twitter Accounts" widget="many2many_tags"/>
+            </group>
+          </sheet>
+          <footer>
+            <button string="Add Twitter" name="action_add_twitter" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

@@ -1,0 +1,29 @@
+<odoo>
+  <data>
+
+    <record id="view_add_disk_wizard_form" model="ir.ui.view">
+      <field name="name">add.disk.wizard.form</field>
+      <field name="model">add.disk.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="server_pc_id" invisible="1"/>
+            <field name="disk_ids" widget="many2many_tags">
+              <list delete="0">
+                <field name="disk_id"/>
+                <field name="name"/>
+                <field name="disk_type"/>
+                <field name="capacity"/>
+              </list>
+            </field>
+          </group>
+          <footer>
+            <button string="Add Disks" type="object" name="action_add_disks" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

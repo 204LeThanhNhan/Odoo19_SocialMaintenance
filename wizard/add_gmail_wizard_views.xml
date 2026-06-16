@@ -1,0 +1,24 @@
+<odoo>
+  <data>
+
+    <record id="view_add_gmail_wizard_form" model="ir.ui.view">
+      <field name="name">add.gmail.wizard.form</field>
+      <field name="model">add.gmail.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="phone_id" invisible="1"/>
+            <field name="hub_vm_id" invisible="1"/>
+            <field name="target_display" readonly="1"/>
+            <field name="gmail_ids" widget="many2many_tags"/>
+          </group>
+          <footer>
+            <button string="Add Gmail Accounts" type="object" name="action_add_gmails" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

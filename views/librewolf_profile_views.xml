@@ -1,0 +1,386 @@
+<odoo>
+  <data>
+
+    <record id="view_librewolf_profile_list" model="ir.ui.view">
+      <field name="name">sgt.librewolf.profile.list</field>
+      <field name="model">sgt.librewolf.profile</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="id" optional="show"/>
+          <field name="name" optional="show"/>
+          <field name="profile_title" optional="show"/>
+          <field name="hub_vm_id" optional="show"/>
+          <field name="server_pc_id" optional="show"/>
+          <field name="location" optional="show"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_librewolf_profile_form" model="ir.ui.view">
+      <field name="name">sgt.librewolf.profile.form</field>
+      <field name="model">sgt.librewolf.profile</field>
+      <field name="arch" type="xml">
+        <form string="LibreWolf Profile" class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="id" readonly="1"/>
+                <field name="name"/>
+                <field name="profile_title" readonly="1"/>
+              </group>
+              <group>
+                <field name="hub_vm_id"/>
+                <field name="server_pc_id"/>
+              </group>
+            </group>
+            <group>
+              <field name="location" readonly="1"/>
+            </group>
+            <group>
+              <field name="note" placeholder="Ghi chú về profile..."/>
+            </group>
+            <notebook>
+              <page string="📋 Activity Logs">
+                <field name="activity_log_ids" nolabel="1" readonly="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}">
+                  <list create="0" edit="0" delete="0">
+                    <field name="action_date"/>
+                    <field name="action_type"/>
+                    <field name="description"/>
+                    <field name="user_id"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Gmail">
+                <group>
+                  <button name="action_add_gmail" type="object" string="Add Gmail" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="gmail_ids">
+                  <list delete="0">
+                    <field name="gmail_id"/>
+                    <field name="gmail_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Facebook">
+                <group>
+                  <button name="action_add_facebook" type="object" string="Add Facebook" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="facebook_ids">
+                  <list delete="0">
+                    <field name="fb_name"/>
+                    <field name="fb_uid"/>
+                    <field name="fb_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Instagram">
+                <group>
+                  <button name="action_add_instagram" type="object" string="Add Instagram" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="instagram_ids">
+                  <list delete="0">
+                    <field name="ig_username"/>
+                    <field name="ig_name"/>
+                    <field name="ig_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Threads">
+                <group>
+                  <button name="action_add_thread" type="object" string="Add Thread" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="thread_ids">
+                  <list delete="0">
+                    <field name="thread_username"/>
+                    <field name="thread_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="LinkedIn">
+                <group>
+                  <button name="action_add_linkedin" type="object" string="Add LinkedIn" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="linkedin_ids">
+                  <list delete="0">
+                    <field name="linkedin_username"/>
+                    <field name="linkedin_name"/>
+                    <field name="linkedin_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="TikTok">
+                <group>
+                  <button name="action_add_tiktok" type="object" string="Add TikTok" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="tiktok_ids">
+                  <list delete="0">
+                    <field name="tiktok_id"/>
+                    <field name="tiktok_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Twitter/X">
+                <group>
+                  <button name="action_add_twitter" type="object" string="Add Twitter/X" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="twitter_ids">
+                  <list delete="0">
+                    <field name="twitter_id"/>
+                    <field name="twitter_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Youtube">
+                <group>
+                  <button name="action_add_youtube" type="object" string="Add Youtube" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="youtube_ids">
+                  <list delete="0">
+                    <field name="youtube_id"/>
+                    <field name="youtube_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Shopee">
+                <group>
+                  <button name="action_add_shopee" type="object" string="Add Shopee" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="shopee_ids">
+                  <list delete="0">
+                    <field name="shopee_id"/>
+                    <field name="shopee_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Viber">
+                <group>
+                  <button name="action_add_viber" type="object" string="Add Viber" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="viber_ids">
+                  <list delete="0">
+                    <field name="viber_id"/>
+                    <field name="viber_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="WhatsApp">
+                <group>
+                  <button name="action_add_whatsapp" type="object" string="Add WhatsApp" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="whatsapp_ids">
+                  <list delete="0">
+                    <field name="whatsapp_id"/>
+                    <field name="whatsapp_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_librewolf_profile_form_hub" model="ir.ui.view">
+      <field name="name">sgt.librewolf.profile.form.hub</field>
+      <field name="model">sgt.librewolf.profile</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="action_save_and_close" type="object" string="Save &amp; Close" class="btn-primary" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="id" readonly="1"/>
+                <field name="name"/>
+                <field name="profile_title" readonly="1"/>
+              </group>
+              <group>
+                <field name="hub_vm_id"/>
+                <field name="server_pc_id"/>
+              </group>
+            </group>
+            <group>
+              <field name="location" readonly="1"/>
+            </group>
+            <group>
+              <field name="note" placeholder="Ghi chú về profile..."/>
+            </group>
+            <notebook>
+              <page string="Gmail">
+                <group>
+                  <button name="action_add_gmail" type="object" string="Add Gmail" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="gmail_ids">
+                  <list delete="0">
+                    <field name="gmail_id"/>
+                    <field name="gmail_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Facebook">
+                <group>
+                  <button name="action_add_facebook" type="object" string="Add Facebook" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="facebook_ids">
+                  <list delete="0">
+                    <field name="fb_name"/>
+                    <field name="fb_uid"/>
+                    <field name="fb_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Instagram">
+                <group>
+                  <button name="action_add_instagram" type="object" string="Add Instagram" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="instagram_ids">
+                  <list delete="0">
+                    <field name="ig_username"/>
+                    <field name="ig_name"/>
+                    <field name="ig_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Threads">
+                <group>
+                  <button name="action_add_thread" type="object" string="Add Thread" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="thread_ids">
+                  <list delete="0">
+                    <field name="thread_username"/>
+                    <field name="thread_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="LinkedIn">
+                <group>
+                  <button name="action_add_linkedin" type="object" string="Add LinkedIn" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="linkedin_ids">
+                  <list delete="0">
+                    <field name="linkedin_username"/>
+                    <field name="linkedin_name"/>
+                    <field name="linkedin_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="TikTok">
+                <group>
+                  <button name="action_add_tiktok" type="object" string="Add TikTok" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="tiktok_ids">
+                  <list delete="0">
+                    <field name="tiktok_id"/>
+                    <field name="tiktok_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Twitter/X">
+                <group>
+                  <button name="action_add_twitter" type="object" string="Add Twitter/X" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="twitter_ids">
+                  <list delete="0">
+                    <field name="twitter_id"/>
+                    <field name="twitter_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Youtube">
+                <group>
+                  <button name="action_add_youtube" type="object" string="Add Youtube" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="youtube_ids">
+                  <list delete="0">
+                    <field name="youtube_id"/>
+                    <field name="youtube_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Shopee">
+                <group>
+                  <button name="action_add_shopee" type="object" string="Add Shopee" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="shopee_ids">
+                  <list delete="0">
+                    <field name="shopee_id"/>
+                    <field name="shopee_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="Viber">
+                <group>
+                  <button name="action_add_viber" type="object" string="Add Viber" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="viber_ids">
+                  <list delete="0">
+                    <field name="viber_id"/>
+                    <field name="viber_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+              <page string="WhatsApp">
+                <group>
+                  <button name="action_add_whatsapp" type="object" string="Add WhatsApp" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="whatsapp_ids">
+                  <list delete="0">
+                    <field name="whatsapp_id"/>
+                    <field name="whatsapp_title"/>
+                    <field name="status"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_librewolf_profile_search" model="ir.ui.view">
+      <field name="name">sgt.librewolf.profile.search</field>
+      <field name="model">sgt.librewolf.profile</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="hub_vm_id"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_librewolf_profile" model="ir.actions.act_window">
+      <field name="name">LibreWolf Profile</field>
+      <field name="res_model">sgt.librewolf.profile</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_librewolf_profile"
+              name="LibreWolf Profile"
+              parent="menu_browser"
+              action="action_librewolf_profile"
+              sequence="10"/>
+
+  </data>
+</odoo>

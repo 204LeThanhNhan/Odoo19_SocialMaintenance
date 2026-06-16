@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- List View -->
+        <record id="view_computer_brand_list" model="ir.ui.view">
+            <field name="name">sgt.computer.brand.list</field>
+            <field name="model">sgt.computer.brand</field>
+            <field name="arch" type="xml">
+                <list string="Computer Brands" editable="bottom">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Form View -->
+        <record id="view_computer_brand_form" model="ir.ui.view">
+            <field name="name">sgt.computer.brand.form</field>
+            <field name="model">sgt.computer.brand</field>
+            <field name="arch" type="xml">
+                <form string="Computer Brand" class="o_form_view_large">
+                    <sheet>
+                        <group>
+                            <field name="name" placeholder="e.g., Dell, HP, Lenovo, ASUS..."/>
+                        </group>
+                        <notebook>
+                            <!-- Activity Logs Tab -->
+                            <page string="📋 Activity Logs" name="activity_logs">
+                                <field name="activity_log_ids" nolabel="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Search View -->
+        <record id="view_computer_brand_search" model="ir.ui.view">
+            <field name="name">sgt.computer.brand.search</field>
+            <field name="model">sgt.computer.brand</field>
+            <field name="arch" type="xml">
+                <search string="Search Brands">
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action -->
+        <record id="action_computer_brand" model="ir.actions.act_window">
+            <field name="name">Computer Brands</field>
+            <field name="res_model">sgt.computer.brand</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first computer brand
+                </p>
+                <p>
+                    Add computer brands like Dell, HP, Lenovo, ASUS, etc.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Menu Item under Infrastructure -->
+        <menuitem id="menu_computer_brand"
+                  name="Computer Brands"
+                  parent="menu_infrastructure"
+                  action="action_computer_brand"
+                  sequence="100"/>
+        
+    </data>
+</odoo>

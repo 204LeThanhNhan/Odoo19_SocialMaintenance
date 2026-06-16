@@ -1,0 +1,46 @@
+<odoo>
+  <data>
+
+    <record id="view_add_virtual_phone_wizard_form" model="ir.ui.view">
+      <field name="name">add.virtual.phone.wizard.form</field>
+      <field name="model">add.virtual.phone.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="disk_id" invisible="1"/>
+            <field name="create_new"/>
+          </group>
+          
+          <group invisible="create_new">
+            <field name="phone_ids" widget="many2many_tags">
+              <list delete="0">
+                <field name="phone_id"/>
+                <field name="name"/>
+                <field name="model_imei"/>
+              </list>
+            </field>
+          </group>
+          
+          <group invisible="not create_new">
+            <group>
+              <field name="phone_id" required="create_new"/>
+              <field name="model_imei"/>
+              <field name="icloud_user"/>
+            </group>
+            <group>
+              <field name="icloud_pass"/>
+              <field name="on_part"/>
+              <field name="on_department"/>
+            </group>
+          </group>
+          
+          <footer>
+            <button string="Add Virtual Phones" type="object" name="action_add_phones" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

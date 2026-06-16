@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+
+    <record id="view_add_facebook_to_hub_wizard_form" model="ir.ui.view">
+      <field name="name">add.facebook.to.hub.wizard.form</field>
+      <field name="model">add.facebook.to.hub.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="hub_vm_id" readonly="1"/>
+              <field name="action_type" widget="radio"/>
+            </group>
+            <group invisible="action_type != 'select'">
+              <field name="facebook_ids" string="Facebook Accounts" widget="many2many_tags"/>
+            </group>
+          </sheet>
+          <footer>
+            <button string="Add Facebook" name="action_add_facebook" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

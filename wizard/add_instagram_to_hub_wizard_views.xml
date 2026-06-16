@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+
+    <record id="view_add_instagram_to_hub_wizard_form" model="ir.ui.view">
+      <field name="name">add.instagram.to.hub.wizard.form</field>
+      <field name="model">add.instagram.to.hub.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="hub_vm_id" readonly="1"/>
+              <field name="action_type" widget="radio"/>
+            </group>
+            <group invisible="action_type != 'select'">
+              <field name="instagram_ids" string="Instagram Accounts" widget="many2many_tags"/>
+            </group>
+          </sheet>
+          <footer>
+            <button string="Add Instagram" name="action_add_instagram" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

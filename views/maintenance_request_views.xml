@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Maintenance Request Tree View -->
+    <record id="view_maintenance_request_tree" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.tree</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Requests" decoration-info="state=='draft'" decoration-primary="state=='scheduled'" decoration-warning="state=='in_progress'" decoration-success="state=='done'" decoration-muted="state=='cancelled'" multi_edit="1">
+                <field name="scheduled_date" optional="show"/>
+                <field name="entity_model" optional="show"/>
+                <field name="entity_names" optional="show"/>
+                <field name="entity_count" optional="show"/>
+                <field name="location" optional="show"/>
+                <field name="maintenance_type_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state=='draft'" decoration-primary="state=='scheduled'" decoration-warning="state=='in_progress'" decoration-success="state=='done'" decoration-muted="state=='cancelled'" optional="show"/>
+                <field name="assigned_to" optional="show"/>
+                <field name="cost" sum="Total Cost" optional="show"/>
+                <field name="actual_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Form View (No Chatter) -->
+    <record id="view_maintenance_request_form_v2" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.form.v2</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Request">
+                <header>
+                    <button name="action_schedule" string="Schedule" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_start" string="Start" type="object" invisible="state != 'scheduled'" class="oe_highlight"/>
+                    <button name="action_done" string="Mark as Done" type="object" invisible="state not in ['in_progress', 'scheduled']" class="oe_highlight"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state != 'done'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ['draft', 'scheduled', 'in_progress']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,in_progress,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Entity Information">
+                            <field name="entity_model" required="1"/>
+                            <field name="server_pc_ids" widget="many2many_tags" invisible="entity_model != 'sgt.server.pc'"/>
+                            <field name="laptop_pc_ids" widget="many2many_tags" invisible="entity_model != 'sgt.laptop.pc'"/>
+                            <field name="phone_ids" widget="many2many_tags" invisible="entity_model != 'sgt.phone'"/>
+                            <field name="disk_ids" widget="many2many_tags" invisible="entity_model != 'sgt.disk'"/>
+                            <field name="hub_vm_ids" widget="many2many_tags" invisible="entity_model != 'sgt.hub.vm'"/>
+                            <field name="librewolf_profile_ids" widget="many2many_tags" invisible="entity_model != 'sgt.librewolf.profile'"/>
+                            <field name="computer_brand_ids" widget="many2many_tags" invisible="entity_model != 'sgt.computer.brand'"/>
+                            <field name="sdt_ids" widget="many2many_tags" invisible="entity_model != 'sgt.sdt'"/>
+                            <field name="gmail_ids" widget="many2many_tags" invisible="entity_model != 'sgt.gmail'"/>
+                            <field name="facebook_ids" widget="many2many_tags" invisible="entity_model != 'sgt.facebook'"/>
+                            <field name="instagram_ids" widget="many2many_tags" invisible="entity_model != 'sgt.instagram'"/>
+                            <field name="thread_ids" widget="many2many_tags" invisible="entity_model != 'sgt.thread'"/>
+                            <field name="linkedin_ids" widget="many2many_tags" invisible="entity_model != 'sgt.linkedin'"/>
+                            <field name="fanpage_ids" widget="many2many_tags" invisible="entity_model != 'sgt.fanpage'"/>
+                            <field name="group_fb_ids" widget="many2many_tags" invisible="entity_model != 'sgt.group.fb'"/>
+                            <field name="shopee_ids" widget="many2many_tags" invisible="entity_model != 'sgt.shopee'"/>
+                            <field name="tiktok_ids" widget="many2many_tags" invisible="entity_model != 'sgt.tiktok'"/>
+                            <field name="twitter_ids" widget="many2many_tags" invisible="entity_model != 'sgt.twitter'"/>
+                            <field name="viber_ids" widget="many2many_tags" invisible="entity_model != 'sgt.viber'"/>
+                            <field name="whatsapp_ids" widget="many2many_tags" invisible="entity_model != 'sgt.whatsapp'"/>
+                            <field name="youtube_ids" widget="many2many_tags" invisible="entity_model != 'sgt.youtube'"/>
+                            <field name="zalo_ids" widget="many2many_tags" invisible="entity_model != 'sgt.zalo'"/>
+                            <field name="entity_names" readonly="1"/>
+                            <field name="entity_count" invisible="1"/>
+                            <field name="location"/>
+                        </group>
+                        <group string="Maintenance Information">
+                            <field name="maintenance_type_id" required="1"/>
+                            <field name="assigned_to"/>
+                            <field name="create_uid" string="Created By" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Schedule">
+                            <field name="scheduled_date"/>
+                            <field name="actual_date"/>
+                        </group>
+                        <group string="Cost">
+                            <field name="cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" placeholder="Describe the maintenance work to be done..."/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Additional notes or observations..."/>
+                        </page>
+                        <page string="Attachments">
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Kanban View -->
+    <record id="view_maintenance_request_kanban" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.kanban</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="state"/>
+                <field name="entity_names"/>
+                <field name="entity_count"/>
+                <field name="maintenance_type_id"/>
+                <field name="scheduled_date"/>
+                <field name="assigned_to"/>
+                <field name="cost"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title"><field name="entity_names"/></strong>
+                                    <br/>
+                                    <span class="o_kanban_record_subtitle"><field name="maintenance_type_id"/></span>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="scheduled_date" widget="date"/>
+                                <t t-if="record.entity_count.raw_value">
+                                    <br/>Entities: <field name="entity_count"/>
+                                </t>
+                                <t t-if="record.cost.raw_value">
+                                    <br/>Cost: <field name="cost"/>
+                                </t>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="assigned_to" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Calendar View -->
+    <record id="view_maintenance_request_calendar" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.calendar</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <calendar string="Maintenance Calendar" 
+                      date_start="scheduled_date" 
+                      color="is_planned" 
+                      mode="month"
+                      quick_create="0"
+                      form_view_id="%(view_maintenance_request_form_v2)s"
+                      event_open_popup="1">
+                <field name="entity_names"/>
+                <field name="maintenance_type_id"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+                <field name="is_planned"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Search View - COMMENTED OUT - TO BE FIXED LATER -->
+    <!--
+    <record id="view_maintenance_request_search" model="ir.ui.view">
+        <field name="name">sgt.maintenance.request.search</field>
+        <field name="model">sgt.maintenance.request</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance Requests">
+                <field name="entity_name"/>
+                <field name="maintenance_type_id"/>
+                <field name="assigned_to"/>
+                <field name="entity_model"/>
+                <field name="location"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="My Requests" name="my_requests" domain="[('assigned_to', '=', uid)]"/>
+                <filter string="This Month" name="this_month" domain="[('scheduled_date', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')), ('scheduled_date', '&lt;=', (context_today() + relativedelta(day=31)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <group string="Group By">
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Entity Type" name="group_entity" context="{'group_by': 'entity_model'}"/>
+                    <filter string="Maintenance Type" name="group_type" context="{'group_by': 'maintenance_type_id'}"/>
+                    <filter string="Assigned To" name="group_assigned" context="{'group_by': 'assigned_to'}"/>
+                    <filter string="Location" name="group_location" context="{'group_by': 'location'}"/>
+                    <filter string="Scheduled Date" name="group_date" context="{'group_by': 'scheduled_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    -->
+
+    <!-- Maintenance Request Action -->
+    <record id="action_maintenance_request" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">list,form,kanban,calendar</field>
+        <field name="context">{'search_default_scheduled': 1, 'search_default_in_progress': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Maintenance Request
+            </p>
+            <p>
+                Track maintenance activities for your entities.
+            </p>
+        </field>
+    </record>
+
+    <!-- Maintenance Calendar Action (opens calendar view first) -->
+    <record id="action_maintenance_calendar" model="ir.actions.act_window">
+        <field name="name">Maintenance Calendar</field>
+        <field name="res_model">sgt.maintenance.request</field>
+        <field name="view_mode">calendar,list,form,kanban</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No maintenance scheduled yet
+            </p>
+            <p>
+                View maintenance schedule in calendar format.<br/>
+                Blue events = Planned maintenance (future dates)<br/>
+                Colored events = Actual maintenance requests (by state)
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: Generate Planned Events (Manual) -->
+    <record id="action_generate_planned_events" model="ir.actions.server">
+        <field name="name">Generate Planned Events</field>
+        <field name="model_id" ref="model_sgt_maintenance_request"/>
+        <field name="state">code</field>
+        <field name="code">
+model._generate_planned_requests()
+action = {
+    'type': 'ir.actions.client',
+    'tag': 'display_notification',
+    'params': {
+        'title': 'Success',
+        'message': 'Planned maintenance events generated successfully!',
+        'type': 'success',
+        'sticky': False,
+    }
+}
+        </field>
+    </record>
+
+    <!-- Action: Schedule Selected Requests -->
+    <record id="action_bulk_schedule_requests" model="ir.actions.server">
+        <field name="name">Schedule Selected Requests</field>
+        <field name="model_id" ref="model_sgt_maintenance_request"/>
+        <field name="binding_model_id" ref="model_sgt_maintenance_request"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    draft_records = records.filtered(lambda r: r.state == 'draft')
+    for record in draft_records:
+        record.action_schedule()
+    
+    # Reload view to show updated state
+    action = {
+        'type': 'ir.actions.client',
+        'tag': 'reload',
+    }
+        </field>
+    </record>
+
+    <!-- Action: Mark Selected as Done -->
+    <record id="action_bulk_done_requests" model="ir.actions.server">
+        <field name="name">Mark Selected as Done</field>
+        <field name="model_id" ref="model_sgt_maintenance_request"/>
+        <field name="binding_model_id" ref="model_sgt_maintenance_request"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    count = 0
+    for record in records:
+        if record.state in ['scheduled', 'in_progress']:
+            record.action_done()
+            count += 1
+    
+    # Reload view to show updated state
+    action = {
+        'type': 'ir.actions.client',
+        'tag': 'reload',
+    }
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,100 @@
+<odoo>
+  <data>
+
+    <record id="view_gmail_list" model="ir.ui.view">
+      <field name="name">sgt.gmail.list</field>
+      <field name="model">sgt.gmail</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="gmail_id" optional="show"/>
+          <field name="gmail_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="link_hub_ids" widget="many2many_tags" optional="hide"/>
+          <field name="link_phone_ids" widget="many2many_tags" optional="hide"/>
+          <field name="chrome_number" optional="hide"/>
+          <field name="color" optional="hide"/>
+          <field name="updated_date" optional="hide"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_gmail_form" model="ir.ui.view">
+      <field name="name">sgt.gmail.form</field>
+      <field name="model">sgt.gmail</field>
+      <field name="arch" type="xml">
+        <form string="Gmail Account" class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="gmail_id"/>
+                <field name="gmail_title" readonly="1"/>
+                <field name="gmail_pass"/>
+                <field name="status"/>
+                <field name="email_type"/>
+              </group>
+              <group>
+                <field name="two_fa_chrome"/>
+                <field name="mail_verify_id" domain="[('id', '!=', id)]"/>
+                <field name="mail_verify"/>
+                <field name="chrome_number"/>
+                <field name="color"/>
+              </group>
+            </group>
+            <group>
+              <group>
+                <field name="updated_by"/>
+                <field name="updated_date"/>
+              </group>
+            </group>
+            <group string="Logged In Devices">
+              <field name="link_phone_ids" string="On Phones" widget="many2many"/>
+              <field name="link_hub_ids" string="On HUBs" widget="many2many"/>
+              <field name="link_profile_ids" string="On LibreWolf Profiles" widget="many2many"/>
+              <field name="link_server_pc_ids" string="On Server PCs" widget="many2many"/>
+            </group>
+            <separator string="Locations"/>
+            <field name="location" readonly="1" nolabel="1" widget="text" placeholder="No locations yet"/>
+            <notebook>
+              <!-- Activity Logs Tab - First position for easy access -->
+              <page string="📋 Activity Logs" name="activity_logs">
+                <field name="activity_log_ids" nolabel="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}"/>
+              </page>
+              <page string="Social Accounts">
+                <group>
+                  <button name="action_add_social_account" type="object" string="Add Social Account" class="btn-primary" icon="fa-plus" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_gmail_search" model="ir.ui.view">
+      <field name="name">sgt.gmail.search</field>
+      <field name="model">sgt.gmail</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="gmail_id"/>
+          <field name="link_hub_ids"/>
+          <field name="link_phone_ids"/>
+          <filter string="Active" name="active" domain="[('status', '=', 'active')]"/>
+          <filter string="CP" name="cp" domain="[('status', '=', 'cp')]"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_gmail" model="ir.actions.act_window">
+      <field name="name">Gmail</field>
+      <field name="res_model">sgt.gmail</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_gmail"
+              name="Gmail"
+              parent="menu_communication"
+              action="action_gmail"
+              sequence="20"/>
+
+  </data>
+</odoo>

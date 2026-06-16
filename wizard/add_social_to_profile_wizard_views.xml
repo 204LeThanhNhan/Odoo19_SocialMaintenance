@@ -1,0 +1,37 @@
+<odoo>
+  <data>
+
+    <record id="view_add_social_to_profile_wizard_form" model="ir.ui.view">
+      <field name="name">add.social.to.profile.wizard.form</field>
+      <field name="model">add.social.to.profile.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="profile_id" invisible="1"/>
+              <field name="social_type" invisible="1"/>
+              <field name="action_type" widget="radio"/>
+            </group>
+            <group invisible="action_type == 'create'">
+              <field name="facebook_ids" invisible="social_type != 'facebook'" required="action_type == 'select' and social_type == 'facebook'" widget="many2many_tags"/>
+              <field name="instagram_ids" invisible="social_type != 'instagram'" required="action_type == 'select' and social_type == 'instagram'" widget="many2many_tags"/>
+              <field name="thread_ids" invisible="social_type != 'thread'" required="action_type == 'select' and social_type == 'thread'" widget="many2many_tags"/>
+              <field name="linkedin_ids" invisible="social_type != 'linkedin'" required="action_type == 'select' and social_type == 'linkedin'" widget="many2many_tags"/>
+              <field name="tiktok_ids" invisible="social_type != 'tiktok'" required="action_type == 'select' and social_type == 'tiktok'" widget="many2many_tags"/>
+              <field name="twitter_ids" invisible="social_type != 'twitter'" required="action_type == 'select' and social_type == 'twitter'" widget="many2many_tags"/>
+              <field name="youtube_ids" invisible="social_type != 'youtube'" required="action_type == 'select' and social_type == 'youtube'" widget="many2many_tags"/>
+              <field name="shopee_ids" invisible="social_type != 'shopee'" required="action_type == 'select' and social_type == 'shopee'" widget="many2many_tags"/>
+              <field name="viber_ids" invisible="social_type != 'viber'" required="action_type == 'select' and social_type == 'viber'" widget="many2many_tags"/>
+              <field name="whatsapp_ids" invisible="social_type != 'whatsapp'" required="action_type == 'select' and social_type == 'whatsapp'" widget="many2many_tags"/>
+            </group>
+          </sheet>
+          <footer>
+            <button string="Add Account" type="object" name="action_add_account" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

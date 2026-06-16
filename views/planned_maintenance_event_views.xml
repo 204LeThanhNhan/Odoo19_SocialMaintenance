@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Planned Maintenance Event Calendar View -->
+    <record id="view_planned_maintenance_event_calendar" model="ir.ui.view">
+        <field name="name">sgt.planned.maintenance.event.calendar</field>
+        <field name="model">sgt.planned.maintenance.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Planned Maintenance" 
+                      date_start="planned_date" 
+                      color="color" 
+                      mode="month"
+                      quick_create="0"
+                      create="0"
+                      edit="0"
+                      delete="0">
+                <field name="entity_name"/>
+                <field name="display_name"/>
+            </calendar>
+        </field>
+    </record>
+
+</odoo>

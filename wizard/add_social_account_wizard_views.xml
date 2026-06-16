@@ -1,0 +1,36 @@
+<odoo>
+  <data>
+
+    <record id="view_add_social_account_wizard_form" model="ir.ui.view">
+      <field name="name">add.social.account.wizard.form</field>
+      <field name="model">add.social.account.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="gmail_id"/>
+            <field name="social_type"/>
+          </group>
+          <group>
+            <group>
+              <field name="username" required="1"/>
+              <field name="name"/>
+              <field name="password"/>
+            </group>
+            <group>
+              <field name="two_fa"/>
+              <field name="status"/>
+            </group>
+          </group>
+          <group>
+            <field name="note"/>
+          </group>
+          <footer>
+            <button string="Create Social Account" name="action_create_social_account" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

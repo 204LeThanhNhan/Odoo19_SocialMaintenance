@@ -1,0 +1,28 @@
+<odoo>
+  <data>
+
+    <record id="view_add_hub_vm_wizard_form" model="ir.ui.view">
+      <field name="name">add.hub.vm.wizard.form</field>
+      <field name="model">add.hub.vm.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="disk_id" readonly="1"/>
+            <field name="hub_vm_ids" widget="many2many_tags">
+              <list delete="0">
+                <field name="hub_id"/>
+                <field name="name"/>
+                <field name="status"/>
+              </list>
+            </field>
+          </group>
+          <footer>
+            <button string="Add HUB VMs" type="object" name="action_add_hub_vms" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

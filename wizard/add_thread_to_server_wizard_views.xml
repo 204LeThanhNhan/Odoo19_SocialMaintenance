@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_add_thread_to_server_wizard_form" model="ir.ui.view">
+        <field name="name">add.thread.to.server.wizard.form</field>
+        <field name="model">add.thread.to.server.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Thread to Server PC">
+                <group>
+                    <field name="server_pc_id" readonly="1"/>
+                    <field name="action_type" widget="radio"/>
+                </group>
+                
+                <group invisible="action_type != 'select'">
+                    <label for="thread_ids" string="Thread Accounts"/>
+                    <field name="thread_ids" widget="many2many_tags" nolabel="1"/>
+                </group>
+                
+                <footer>
+                    <button name="action_add_thread" string="Add Thread" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_add_thread_to_server_wizard" model="ir.actions.act_window">
+        <field name="name">Add Thread to Server PC</field>
+        <field name="res_model">add.thread.to.server.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

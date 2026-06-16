@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Cron Job: Check Maintenance Due Daily at 1 AM -->
+        <record id="ir_cron_maintenance_check_v2" model="ir.cron">
+            <field name="name">Check Maintenance Due (Daily at 1 AM)</field>
+            <field name="model_id" ref="model_sgt_maintenance_request"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_maintenance_due()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).replace(hour=1, minute=0, second=0)"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Cron Job: Generate Planned Maintenance Requests for Calendar (Daily at 2 AM) -->
+        <record id="ir_cron_generate_planned_requests" model="ir.cron">
+            <field name="name">Generate Planned Maintenance Requests (Daily at 2 AM)</field>
+            <field name="model_id" ref="model_sgt_maintenance_request"/>
+            <field name="state">code</field>
+            <field name="code">model._generate_planned_requests()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).replace(hour=2, minute=0, second=0)"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+    
+    <!-- Delete old cron if exists -->
+    <delete model="ir.cron" search="[('name', '=', 'Generate Planned Maintenance Events (Daily at 2 AM)')]"/>
+</odoo>

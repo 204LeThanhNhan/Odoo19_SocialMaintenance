@@ -1,0 +1,27 @@
+<odoo>
+  <data>
+
+    <record id="view_add_gmail_to_profile_wizard_form" model="ir.ui.view">
+      <field name="name">add.gmail.to.profile.wizard.form</field>
+      <field name="model">add.gmail.to.profile.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="profile_id" readonly="1"/>
+              <field name="action_type" widget="radio"/>
+            </group>
+            <group invisible="action_type != 'select'">
+              <field name="gmail_ids" string="Gmail Accounts" widget="many2many_tags"/>
+            </group>
+          </sheet>
+          <footer>
+            <button string="Add Gmail" name="action_add_gmail" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

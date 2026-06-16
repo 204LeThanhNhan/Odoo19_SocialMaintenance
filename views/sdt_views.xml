@@ -1,0 +1,132 @@
+<odoo>
+  <data>
+
+    <record id="view_sdt_list" model="ir.ui.view">
+      <field name="name">sgt.sdt.list</field>
+      <field name="model">sgt.sdt</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="phone_number" optional="show"/>
+          <field name="name" optional="hide"/>
+          <field name="phone_title" optional="show"/>
+          <field name="status" optional="show"/>
+          <field name="phone_id" optional="show"/>
+          <field name="location" optional="hide"/>
+          <field name="subscription_type" optional="hide"/>
+          <field name="subscription_fee" optional="hide"/>
+          <field name="on_department" optional="hide"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_sdt_form" model="ir.ui.view">
+      <field name="name">sgt.sdt.form</field>
+      <field name="model">sgt.sdt</field>
+      <field name="arch" type="xml">
+        <form string="Phone Number (SĐT)" class="o_form_view_large">
+          <sheet>
+            <group>
+              <group>
+                <field name="phone_number"/>
+                <field name="name"/>
+                <field name="phone_title" readonly="1"/>
+                <field name="status"/>
+                <field name="phone_id"/>
+                <field name="subscription_type"/>
+              </group>
+              <group>
+                <field name="customer_code"/>
+                <field name="subscription_fee"/>
+                <field name="other_fee"/>
+                <field name="data_4g"/>
+                <field name="call_139"/>
+              </group>
+            </group>
+            <group>
+              <group>
+                <field name="on_part"/>
+                <field name="on_department"/>
+              </group>
+              <group>
+                <field name="location" readonly="1"/>
+              </group>
+            </group>
+            <notebook>
+              <!-- Activity Logs Tab - First position for easy access -->
+              <page string="📋 Activity Logs" name="activity_logs">
+                <field name="activity_log_ids" nolabel="1" context="{'tree_view_ref': 'sgt_social_maintenance.view_activity_log_tree_embedded'}"/>
+              </page>
+              <page string="Note">
+                <field name="note" nolabel="1"/>
+              </page>
+              <page string="Zalo Account">
+                <group>
+                  <button name="action_add_zalo" type="object" string="Add Zalo Account" class="btn-primary" icon="fa-plus" invisible="zalo_id" groups="sgt_social_maintenance.group_sgt_social_manager"/>
+                </group>
+                <field name="zalo_id" nolabel="1">
+                  <form>
+                    <group>
+                      <group>
+                        <field name="zalo_name"/>
+                        <field name="zalo_title" readonly="1"/>
+                        <field name="zalo_pass"/>
+                        <field name="pass_backup"/>
+                        <field name="status"/>
+                        <field name="contact"/>
+                      </group>
+                      <group>
+                        <field name="link_hr"/>
+                        <field name="on_project"/>
+                        <field name="on_part"/>
+                        <field name="on_department"/>
+                      </group>
+                    </group>
+                    <group>
+                      <field name="location" readonly="1" widget="text"/>
+                    </group>
+                    <notebook>
+                      <page string="Note">
+                        <field name="note" nolabel="1"/>
+                      </page>
+                    </notebook>
+                  </form>
+                  <list create="0" delete="0" edit="1">
+                    <field name="zalo_name"/>
+                    <field name="zalo_title"/>
+                    <field name="status"/>
+                    <field name="location"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_sdt_search" model="ir.ui.view">
+      <field name="name">sgt.sdt.search</field>
+      <field name="model">sgt.sdt</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="phone_number"/>
+          <field name="name"/>
+          <field name="phone_id"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_sdt" model="ir.actions.act_window">
+      <field name="name">Phone Number (SĐT)</field>
+      <field name="res_model">sgt.sdt</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_sdt"
+              name="Phone Number (SĐT)"
+              parent="menu_communication"
+              action="action_sdt"
+              sequence="10"/>
+
+  </data>
+</odoo>

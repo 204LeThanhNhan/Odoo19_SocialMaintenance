@@ -1,0 +1,40 @@
+<odoo>
+  <data>
+
+    <record id="view_add_zalo_wizard_form" model="ir.ui.view">
+      <field name="name">add.zalo.wizard.form</field>
+      <field name="model">add.zalo.wizard</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="sdt_id"/>
+          </group>
+          <group>
+            <group>
+              <field name="zalo_name"/>
+              <field name="zalo_pass"/>
+              <field name="pass_backup"/>
+              <field name="status"/>
+              <field name="contact"/>
+            </group>
+            <group>
+              <field name="link_gmail_id"/>
+              <field name="link_hr"/>
+              <field name="on_project"/>
+              <field name="on_part"/>
+              <field name="on_department"/>
+            </group>
+          </group>
+          <group>
+            <field name="note" nolabel="1"/>
+          </group>
+          <footer>
+            <button string="Create Zalo Account" name="action_create_zalo" type="object" class="btn-primary"/>
+            <button string="Cancel" class="btn-secondary" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+  </data>
+</odoo>

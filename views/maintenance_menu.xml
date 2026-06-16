@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Maintenance Root Menu -->
+    <menuitem id="menu_maintenance_root"
+              name="Maintenance"
+              parent="menu_sgt_social_root"
+              sequence="100"/>
+
+    <!-- Statistics Submenu -->
+    <menuitem id="menu_maintenance_statistics_root"
+              name="Statistics"
+              parent="menu_maintenance_root"
+              sequence="5"/>
+
+    <menuitem id="menu_maintenance_statistics_count"
+              name="Count"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_count"
+              sequence="5"/>
+
+    <menuitem id="menu_maintenance_statistics_cost"
+              name="Cost Analysis"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_cost"
+              sequence="10"/>
+
+    <menuitem id="menu_maintenance_statistics_entity_type"
+              name="By Entity Type"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_entity_type"
+              sequence="20"/>
+
+    <menuitem id="menu_maintenance_statistics_state"
+              name="By State"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_state"
+              sequence="30"/>
+
+    <menuitem id="menu_maintenance_statistics_assigned_to"
+              name="By Assigned To"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_assigned_to"
+              sequence="40"/>
+
+    <menuitem id="menu_maintenance_statistics_created_by"
+              name="By Created By"
+              parent="menu_maintenance_statistics_root"
+              action="action_maintenance_statistics_created_by"
+              sequence="50"/>
+
+    <!-- Maintenance Requests Menu -->
+    <menuitem id="menu_maintenance_requests"
+              name="Maintenance Requests"
+              parent="menu_maintenance_root"
+              action="action_maintenance_request"
+              sequence="10"/>
+
+    <!-- Maintenance Calendar Menu -->
+    <menuitem id="menu_maintenance_calendar"
+              name="Maintenance Calendar"
+              parent="menu_maintenance_root"
+              action="action_maintenance_calendar"
+              sequence="20"/>
+
+    <!-- Maintenance Types Menu -->
+    <menuitem id="menu_maintenance_types"
+              name="Maintenance Types"
+              parent="menu_maintenance_root"
+              action="action_maintenance_type"
+              sequence="30"/>
+
+    <!-- Maintenance Settings Menu -->
+    <menuitem id="menu_maintenance_settings"
+              name="Settings"
+              parent="menu_maintenance_root"
+              action="action_maintenance_settings"
+              sequence="40"/>
+
+</odoo>
